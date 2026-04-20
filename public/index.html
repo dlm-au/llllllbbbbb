@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watchlist Cross-Checker — find the perfect movie for two</title>
+  <meta name="description" content="Compare two Letterboxd profiles and find the perfect movie to watch together." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="/" class="brand">
+        <span class="brand-dot brand-dot--green"></span>
+        <span class="brand-dot brand-dot--blue"></span>
+        <span class="brand-dot brand-dot--orange"></span>
+        <span class="brand-name">Cross-Checker</span>
+      </a>
+      <p class="tagline">Find the movie two Letterboxd users both want to watch.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="compare-form" class="compare-form" autocomplete="off">
+      <div class="field">
+        <label for="user-a">User A</label>
+        <input id="user-a" name="a" type="text" required placeholder="e.g. dave" spellcheck="false" autocapitalize="off" />
+      </div>
+      <div class="vs">vs</div>
+      <div class="field">
+        <label for="user-b">User B</label>
+        <input id="user-b" name="b" type="text" required placeholder="e.g. karina" spellcheck="false" autocapitalize="off" />
+      </div>
+      <button type="submit" id="compare-btn">Compare</button>
+    </form>
+
+    <label class="deep-toggle" for="deep">
+      <input id="deep" name="deep" type="checkbox" />
+      <span class="deep-toggle-copy">
+        <strong>Deep scan</strong>
+        <span class="deep-toggle-hint">Full watch history via headless Chromium. Slow on the first run (~60–90s per user), cached for 24h after. Uses RSS (recent ~50) when off.</span>
+      </span>
+    </label>
+
+    <div id="status" class="status" hidden></div>
+
+    <section id="results" class="results" hidden>
+      <div class="summary" id="summary"></div>
+      <div class="notes" id="notes" hidden></div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" role="tab" data-tab="mutual">
+          <span class="tab-label">Mutual Watchlist</span>
+          <span class="tab-count" id="count-mutual">0</span>
+        </button>
+        <button class="tab" role="tab" data-tab="a_to_b">
+          <span class="tab-label"><span id="label-a">A</span> → <span id="label-b">B</span></span>
+          <span class="tab-count" id="count-a_to_b">0</span>
+        </button>
+        <button class="tab" role="tab" data-tab="b_to_a">
+          <span class="tab-label"><span id="label-b2">B</span> → <span id="label-a2">A</span></span>
+          <span class="tab-count" id="count-b_to_a">0</span>
+        </button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="panel is-active" id="panel-mutual">
+          <p class="panel-hint">Both of you have these on your watchlists. Neither has seen them yet.</p>
+          <div class="grid" id="grid-mutual"></div>
+        </div>
+        <div class="panel" id="panel-a_to_b">
+          <p class="panel-hint"><strong id="hint-a">A</strong> has watched these and <strong id="hint-b">B</strong> has them on their watchlist. Ratings are <strong id="hint-a2">A</strong>’s.</p>
+          <div class="grid" id="grid-a_to_b"></div>
+        </div>
+        <div class="panel" id="panel-b_to_a">
+          <p class="panel-hint"><strong id="hint-b2">B</strong> has watched these and <strong id="hint-a3">A</strong> has them on their watchlist. Ratings are <strong id="hint-b3">B</strong>’s.</p>
+          <div class="grid" id="grid-b_to_a"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="empty-state" id="empty-state">
+      <h2>How it works</h2>
+      <ol>
+        <li>Enter two public Letterboxd usernames.</li>
+        <li>We scrape each profile’s watchlist and watched films.</li>
+        <li>You get three lists: mutual picks, and films one of you has already seen and the other wants to.</li>
+      </ol>
+      <p class="muted">Data is cached for 24 hours per username to stay fast and polite to Letterboxd.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Not affiliated with Letterboxd. Data scraped from public profiles.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
